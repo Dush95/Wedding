@@ -1,252 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wedding — Admin</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wedding Atelier · Planning Studio</title>
+  <link rel="stylesheet" href="styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .hidden { display: none !important; }
-    .card {
-      width: 100%;
-      max-width: 380px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 32px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-    }
-    .title {
-      font-size: 22px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .subtitle {
-      font-size: 14px;
-      color: #64748b;
-      margin-bottom: 24px;
-    }
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: #334155;
-      margin-bottom: 6px;
-    }
-    input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 14px;
-      margin-bottom: 16px;
-      outline: none;
-      transition: border-color 0.15s;
-    }
-    input:focus { border-color: #2563eb; }
-    button.primary {
-      width: 100%;
-      padding: 11px;
-      background: #0f172a;
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button.primary:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-    .error {
-      background: #fef2f2;
-      color: #b91c1c;
-      border: 1px solid #fecaca;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 13px;
-      margin-bottom: 16px;
-    }
-    /* Blank Under Developing Page */
-    #app-view {
-      width: 100%;
-      min-height: 100vh;
-      background: #ffffff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-    .topbar {
-      position: absolute;
-      top: 20px;
-      right: 24px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 13px;
-      color: #475569;
-    }
-    .logout-btn {
-      padding: 6px 12px;
-      background: #f1f5f9;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .under-dev {
-      font-size: 28px;
-      font-weight: 600;
-      color: #334155;
-      letter-spacing: 0.02em;
-    }
-  </style>
 </head>
 <body>
-  <main id="login-view" class="card hidden">
-    <h1 class="title">Wedding Admin</h1>
-    <p class="subtitle">Sign in as Admin to continue</p>
-    <div id="error-box" class="error hidden"></div>
-    <form id="login-form">
-      <label for="username">Username</label>
-      <input id="username" type="text" autocomplete="username" required />
-      <label for="password">Password</label>
-      <input id="password" type="password" autocomplete="current-password" required />
-      <button id="login-btn" class="primary" type="submit">Log in</button>
-    </form>
-  </main>
-
-  <section id="app-view" class="hidden">
-    <div class="topbar">
-      <span id="admin-name"></span>
-      <button id="logout-btn" class="logout-btn" type="button">Log out</button>
+  <section id="auth-loading" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="monogram auth-mono">W</div>
+        <div>
+          <strong>Wedding Atelier</strong>
+          <small>ADMIN PORTAL</small>
+        </div>
+      </div>
+      <p class="muted">Checking admin session…</p>
     </div>
-    <h1 class="under-dev">Under Developing</h1>
   </section>
 
-  <script>
-    const SUPABASE_URL = 'https://qmwgynandbkpodgzypon.supabase.co';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFtd2d5bmFuZGJrcG9kZ3p5cG9uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNTY4NzgsImV4cCI6MjExMjczMjg3OH0.h_OE_uRrKSHdjwcphkvFZez0SDqnTFkk4kXZqe-69gc';
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  <main id="login-view" class="auth-screen hidden">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="monogram auth-mono">W</div>
+        <div>
+          <strong>Wedding Atelier</strong>
+          <small>YOUR PLANNING STUDIO</small>
+        </div>
+      </div>
+      <h1 class="auth-title">Admin Sign In</h1>
+      <p class="auth-subtitle">Sign in as Admin to access your online wedding workspace.</p>
+      <div id="login-error" class="auth-error hidden" role="alert"></div>
+      <form id="login-form" class="stack">
+        <div class="field">
+          <label for="login-username">Username</label>
+          <input id="login-username" type="text" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password" required />
+        </div>
+        <button id="login-btn" class="primary" type="submit">Log in</button>
+      </form>
+    </div>
+  </main>
 
-    const loginView = document.getElementById('login-view');
-    const appView = document.getElementById('app-view');
-    const loginForm = document.getElementById('login-form');
-    const loginBtn = document.getElementById('login-btn');
-    const errorBox = document.getElementById('error-box');
-    const adminName = document.getElementById('admin-name');
-    const logoutBtn = document.getElementById('logout-btn');
+  <div id="app-shell" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="monogram">W</div>
+        <div><strong>Wedding Atelier</strong><small>YOUR PLANNING STUDIO</small></div>
+      </div>
+      <div id="nav"></div>
+      <div class="sidefoot">
+        ✧ Made for your wedding journey<br />
+        Online workspace · LKR<br />
+        <span id="sideStatus">Synced with Supabase</span><br />
+        <span id="sideAdmin"></span>
+      </div>
+    </aside>
 
-    function showError(msg) {
-      errorBox.textContent = msg;
-      errorBox.classList.remove('hidden');
-    }
+    <main class="main">
+      <header class="topbar">
+        <div style="display:flex;gap:10px;align-items:center">
+          <button class="mobilemenu" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+          <div class="crumb">Wedding Atelier &nbsp;/&nbsp; <span id="breadcrumb">Overview</span></div>
+        </div>
+        <div class="topactions">
+          <span class="saved" id="saved" aria-live="polite">● Synced to Supabase</span>
+          <button type="button" onclick="refreshAllFromSupabase()" title="Reload latest data from Supabase">↻ Sync</button>
+          <button type="button" onclick="backup()">↓ Backup</button>
+          <button type="button" onclick="window.print()" aria-label="Print current page">Print</button>
+          <button type="button" onclick="logout()">Log out</button>
+        </div>
+      </header>
+      <section class="content" id="content"></section>
+    </main>
+  </div>
 
-    function clearError() {
-      errorBox.textContent = '';
-      errorBox.classList.add('hidden');
-    }
+  <dialog class="modal" id="modal">
+    <form id="editForm">
+      <div class="modalhead">
+        <h2 id="modalTitle"></h2>
+        <button type="button" onclick="closeModal()" aria-label="Close">✕</button>
+      </div>
+      <div class="formbody" id="formbody"></div>
+      <div class="formfoot">
+        <button type="button" class="danger" id="deleteBtn">Delete</button>
+        <button type="button" onclick="closeModal()">Cancel</button>
+        <button class="primary" type="submit">Save changes</button>
+      </div>
+    </form>
+  </dialog>
 
-    function showLogin() {
-      appView.classList.add('hidden');
-      loginView.classList.remove('hidden');
-    }
+  <dialog class="modal guest-modal" id="guestModal">
+    <form id="householdForm">
+      <div class="modalhead">
+        <h2 id="guestModalTitle">New household</h2>
+        <button type="button" onclick="closeHousehold()" aria-label="Close household editor">✕</button>
+      </div>
+      <div class="formbody" id="householdBody"></div>
+      <div class="formfoot">
+        <button type="button" class="danger" id="guestDelete" onclick="deleteHousehold()">Remove household</button>
+        <button type="button" onclick="closeHousehold()">Cancel</button>
+        <button type="submit" class="primary">Save household</button>
+      </div>
+    </form>
+  </dialog>
 
-    function showApp(username) {
-      adminName.textContent = 'Admin: ' + username;
-      loginView.classList.add('hidden');
-      appView.classList.remove('hidden');
-    }
+  <div id="toast" class="toast" hidden></div>
+  <input type="file" id="importFile" accept="application/json,.json" hidden />
 
-    async function verifyAdminSession(userId) {
-      const { data: profile, error } = await sb
-        .from('profiles')
-        .select('username, role')
-        .eq('id', userId)
-        .single();
-      if (error || !profile || profile.role !== 'admin') {
-        await sb.auth.signOut();
-        return null;
-      }
-      return profile;
-    }
-
-    async function init() {
-      const { data: { session } } = await sb.auth.getSession();
-      if (session?.user) {
-        const profile = await verifyAdminSession(session.user.id);
-        if (profile) {
-          showApp(profile.username);
-          return;
-        }
-      }
-      showLogin();
-    }
-
-    loginForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      clearError();
-      const username = document.getElementById('username').value.trim();
-      const password = document.getElementById('password').value;
-
-      loginBtn.disabled = true;
-      loginBtn.textContent = 'Signing in...';
-
-      try {
-        const { data: email, error: rpcError } = await sb.rpc('get_admin_email', {
-          p_username: username
-        });
-        if (rpcError || !email) {
-          showError('Invalid admin username or password.');
-          return;
-        }
-
-        const { data: authData, error: authError } = await sb.auth.signInWithPassword({
-          email,
-          password
-        });
-        if (authError || !authData?.user) {
-          showError('Invalid admin username or password.');
-          return;
-        }
-
-        const profile = await verifyAdminSession(authData.user.id);
-        if (!profile) {
-          showError('Access denied: Admin only.');
-          return;
-        }
-
-        showApp(profile.username);
-      } catch (err) {
-        showError('Unable to sign in. Please try again.');
-      } finally {
-        loginBtn.disabled = false;
-        loginBtn.textContent = 'Log in';
-      }
-    });
-
-    logoutBtn.addEventListener('click', async () => {
-      await sb.auth.signOut();
-      document.getElementById('password').value = '';
-      clearError();
-      showLogin();
-    });
-
-    init();
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
